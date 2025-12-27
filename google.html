@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Baachha Industries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1519681393784-d120267933ba") center/cover no-repeat;
+  color:white;
+  overflow:hidden;
+}
+.overlay{
+  background:rgba(0,0,0,0.55);
+  height:100%;
+  width:100%;
+  padding:20px;
+}
+header{
+  text-align:center;
+}
+h1{font-size:40px;}
+.tagline{margin-top:5px;font-size:18px;opacity:0.9;}
+
+.search-bar{
+  margin:15px auto;
+  width:300px;
+}
+.search-bar input{
+  width:100%;
+  padding:8px;
+  border-radius:20px;
+  border:none;
+}
+
+.main-options{
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.option{
+  width:200px;
+  padding:20px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(8px);
+  border-radius:15px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+}
+.option:hover{background:rgba(255,255,255,0.3);}
+
+.account{
+  position:absolute;
+  top:20px;
+  right:20px;
+}
+.account img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  cursor:pointer;
+}
+.account-menu{
+  display:none;
+  position:absolute;
+  right:0;
+  background:#222;
+  border-radius:10px;
+  overflow:hidden;
+}
+.account-menu div{
+  padding:10px 15px;
+  cursor:pointer;
+}
+.account-menu div:hover{background:#444;}
+
+.popup, .page{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.7);
+}
+.box{
+  background:#111;
+  padding:25px;
+  border-radius:15px;
+  width:300px;
+  text-align:center;
+}
+.box input{
+  width:100%;
+  padding:8px;
+  margin:8px 0;
+}
+.box button{
+  padding:8px 15px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.page-content{
+  background:rgba(0,0,0,0.65);
+  padding:30px;
+  border-radius:15px;
+  max-width:500px;
+}
+.back{
+  margin-top:20px;
+  cursor:pointer;
+  color:lightblue;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<header>
+  <h1>Baachha Industries!</h1>
+  <div class="tagline">Wake up your power!</div>
+</header>
+
+<div class="search-bar">
+  <input placeholder="Search...">
+</div>
+
+<div class="account">
+  <img id="profilePic" src="https://via.placeholder.com/40">
+  <div class="account-menu" id="accountMenu">
+    <div onclick="openProfile()">Profile</div>
+    <div onclick="changeEmail()">Change Email</div>
+    <div onclick="logout()">Logout</div>
+  </div>
+</div>
+
+<div class="main-options">
+  <div class="option" onclick="openProjects()">Projects</div>
+  <div class="option" onclick="openCredits()">Credits</div>
+  <div class="option" onclick="openTake()">Take a Project</div>
+</div>
+
+</div>
+
+<!-- LOGIN -->
+<div class="popup" id="loginPopup">
+  <div class="box">
+    <h3>Login</h3>
+    <input id="loginName" placeholder="Name">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p onclick="openRegister()" style="cursor:pointer;margin-top:10px;">Register account</p>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="popup" id="registerPopup">
+  <div class="box">
+    <h3>Register</h3>
+    <input id="regName" placeholder="Full Name">
+    <input id="regEmail" placeholder="Email">
+    <input id="regPass" type="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+  </div>
+</div>
+
+<!-- PAGES -->
+<div class="page" id="projectsPage">
+  <div class="page-content">
+    <h2>Upside Down</h2>
+    <p>Incomplete Project</p>
+    <div class="back" onclick="closePages()">← Back</div>
+  </div>
+</div>
+
+<div class="page" id="creditsPage">
+  <div class="page-content">
+    <h3>Credits</h3>
+    <p>Baachha Kumar – Founder, CEO, Chairman</p>
+    <p>Kavyansh Sharma – Co-Founder, Director, President</p>
+    <p>Varenyam Tripathi – Co-Founder, Director, President</p>
+    <div class="back" onclick="closePages()">← Back</div>
+  </div>
+</div>
+
+<div class="page" id="takePage">
+  <div class="page-content">
+    <h3>Upside Down : Incomplete Project</h3>
+    <button>Take Part</button>
+    <div class="back" onclick="closePages()">← Back</div>
+  </div>
+</div>
+
+<script>
+const PASSWORD="BaachhaIndustries";
+
+window.onload=()=>{
+  if(localStorage.getItem("loggedIn")){
+    return;
+  }
+  document.getElementById("loginPopup").style.display="flex";
+};
+
+function login(){
+  if(loginPass.value===PASSWORD){
+    localStorage.setItem("loggedIn",true);
+    alert("The password is BaachhaIndustries");
+    loginPopup.style.display="none";
+  }else alert("Wrong password");
+}
+
+function register(){
+  localStorage.setItem("loggedIn",true);
+  alert("Registration done!");
+  registerPopup.style.display="none";
+}
+
+function openRegister(){
+  loginPopup.style.display="none";
+  registerPopup.style.display="flex";
+}
+
+function openProjects(){projectsPage.style.display="flex";}
+function openCredits(){creditsPage.style.display="flex";}
+function openTake(){takePage.style.display="flex";}
+function closePages(){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+}
+
+profilePic.onclick=()=>accountMenu.style.display=
+  accountMenu.style.display==="block"?"none":"block";
+
+function openProfile(){
+  let input=document.createElement("input");
+  input.type="file";
+  input.accept="image/*";
+  input.onchange=e=>{
+    let reader=new FileReader();
+    reader.onload=()=>profilePic.src=reader.result;
+    reader.readAsDataURL(e.target.files[0]);
+  };
+  input.click();
+}
+
+function changeEmail(){
+  let email=prompt("Enter new email");
+  if(email) localStorage.setItem("email",email);
+}
+
+function logout(){
+  localStorage.clear();
+  location.reload();
+}
+
+window.onbeforeunload=()=> "Save login info?";
+</script>
+</body>
+</html>
